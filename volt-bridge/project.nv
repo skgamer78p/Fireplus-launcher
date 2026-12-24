@@ -1,4 +1,4 @@
-project "github.com/ezTxmMC/volt-launcher/volt-bridge"
+project "github.com/ezTxmMC/Fireplus-launcher/volt-bridge"
 version "0.3.0"
 main "src/main.nv"
 output "volt-bridge"
