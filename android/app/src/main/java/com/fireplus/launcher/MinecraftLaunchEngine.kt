@@ -57,7 +57,7 @@ internal object MinecraftLaunchEngine {
         for (i in 0 until libraries.length()) {
             val library = libraries.optJSONObject(i) ?: continue
             if (!rulesAllow(library.optJSONArray("rules"), features)) continue
-            val artifact = library.optJSONObject("downloads")?.optJSONObject("artifact) ?: continue
+            val artifact = library.optJSONObject("downloads")?.optJSONObject("artifact") ?: continue
             val relative = artifact.optString("path")
             if (!isSafeRelativePath(relative)) continue
             val file = File(librariesDir, relative)
@@ -98,8 +98,8 @@ internal object MinecraftLaunchEngine {
 
         val args = mutableListOf<String>()
         val maxMb = maxMemoryMb.coerceAtLeast(512)
-        args += "-Xmx\${maxMb}M"
-        args += "-Xms\${minMemoryMb.coerceIn(256, maxMb)}M"
+        args += "-Xmx${maxMb}M"
+        args += "-Xms${minMemoryMb.coerceIn(256, maxMb)}M"
 
         val modernArguments = metadata.optJSONObject("arguments")
         if (modernArguments != null) {
@@ -111,7 +111,7 @@ internal object MinecraftLaunchEngine {
                 args += listOf("-cp", classpath.joinToString(separator))
             }
         } else {
-            args += listOf("-Djava.library.path=\${nativesDir.absolutePath}", "-cp", classpath.joinToString(separator))
+            args += listOf("-Djava.library.path=${nativesDir.absolutePath}", "-cp", classpath.joinToString(separator))
             args += listOf("-Dminecraft.launcher.brand=Fireplus", "-Dminecraft.launcher.version=0.3.2-android-dev")
         }
 
