@@ -26,6 +26,7 @@ class MainActivity : Activity() {
     private lateinit var filter: Button
     private lateinit var downloadMetadata: Button
     private lateinit var installFiles: Button
+    private lateinit var downloadAssets: Button
     private lateinit var selectionInfo: TextView
 
     private var showSnapshots = false
@@ -102,6 +103,13 @@ class MainActivity : Activity() {
             setOnClickListener { downloadGameFiles() }
         }
         page.addView(installFiles, matchWidth())
+
+        downloadAssets = Button(this).apply {
+            text = "Download Minecraft asset files"
+            isEnabled = false
+            setOnClickListener { downloadAssetObjects() }
+        }
+        page.addView(downloadAssets, matchWidth())
 
         versions = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -300,6 +308,63 @@ class MainActivity : Activity() {
                     status.text = "Game file download failed: ${error.localizedMessage ?: "network error"}"
                     installFiles.isEnabled = true
                     downloadMetadata.isEnabled = true
+                }
+            }
+        }
+    }
+
+
+    private fun downloadAssetObjects() {
+        val id = selectedVersion ?: return
+        val metadataFile = File(File(filesDir, "version-metadata"), id + ".json")
+        if (!metadataFile.exists()) { status.text = "Download version metadata first."; return }
+        val assetIndexInfo = JSONObject(metadataFile.readText()).optJSONObject("assetIndex")
+        if (assetIndexInfo == null) { status.text = "This version does not provide an asset index."; return }
+        val indexId = assetIndexInfo.optString("id")
+        val indexFile = File(File(filesDir, "assets/indexes"), indexId + ".json")
+        if (!indexFile.exists()) { status.text = "Download the client and asset index first."; return }
+        downloadAssets.isEnabled = false
+        installFiles.isEnabled = false
+        status.text = "Preparing Minecraft asset downloads…"
+        executor.execute {
+            try {
+                val objects = JSONObject(indexFile.readText()).getJSONObject("objects")
+                val total = objects.length()
+                val root = File(filesDir, "assets/objects")
+                var completed = 0
+                var bytes = 0L
+                val iterator = objects.keys()
+                while (iterator.hasNext()) {
+                    val name = iterator.next()
+                    val entry = objects.getJSONObject(name)
+                    val hash = entry.getString("hash").lowercase()
+                    if (!hash.matches(Regex("[0-9a-f]{40}"))) throw IllegalStateException("Invalid asset hash for " + name)
+                    val prefix = hash.substring(0, 2)
+                    val target = File(root, prefix + "/" + hash)
+                    val size = entry.optLong("size", 0L)
+                    if (target.exists() && target.length() == size && sha1(target) == hash) {
+                        completed++; bytes += target.length(); continue
+                    }
+                    downloadVerified("https://resources.download.minecraft.net/" + prefix + "/" + hash, target, hash)
+                    completed++; bytes += target.length()
+                    if (completed % 25 == 0 || completed == total) {
+                        val count = completed
+                        val downloadedBytes = bytes
+                        runOnUiThread { status.text = "Minecraft " + id + " assets: " + count + " / " + total + " • " + (downloadedBytes / (1024 * 1024)) + " MB" }
+                    }
+                }
+                runOnUiThread {
+                    status.text = "All " + completed + " Minecraft asset objects downloaded and SHA-1 verified."
+                    selectionInfo.text = "Minecraft " + id + " assets ready\nObjects: " + completed + "\nDownloaded/verified: " + (bytes / (1024 * 1024)) + " MB"
+                    downloadAssets.isEnabled = true
+                    installFiles.isEnabled = true
+                    Toast.makeText(this, "Minecraft assets downloaded", Toast.LENGTH_LONG).show()
+                }
+            } catch (error: Exception) {
+                runOnUiThread {
+                    status.text = "Asset download failed: " + (error.localizedMessage ?: "network error")
+                    downloadAssets.isEnabled = true
+                    installFiles.isEnabled = true
                 }
             }
         }
