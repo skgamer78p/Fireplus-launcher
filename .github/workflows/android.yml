@@ -81,6 +81,10 @@ jobs:
                   google()
                   mavenCentral()
               }
+              settings.dependencyResolutionManagement.repositories {
+                  google()
+                  mavenCentral()
+              }
           }
           EOF
 
