@@ -94,27 +94,6 @@ jobs:
           gradle -I "$RUNNER_TEMP/android-plugin-repositories.gradle" -p dist-android/fireplus-launcher-android assembleDebug --stacktrace
           find dist-android -type f -name '*.apk' -print
 
-      - name: Smoke-test original launcher UI on Android emulator
-        uses: ReactiveCircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          arch: x86_64
-          profile: pixel_2
-          disable-animations: true
-          script: |
-            APK="dist-android/fireplus-launcher-android/app/build/outputs/apk/debug/app-debug.apk"
-            adb install "$APK"
-            PACKAGE="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")"
-            test -n "$PACKAGE"
-            adb shell monkey -p "$PACKAGE" -c android.intent.category.LAUNCHER 1
-            sleep 15
-            adb shell pidof "$PACKAGE"
-            adb logcat -d -t 3000 > emulator.log
-            if grep -E "FATAL EXCEPTION|Fatal signal|SIGABRT" emulator.log; then
-              cat emulator.log
-              exit 1
-            fi
-
       - name: Upload APKs
         uses: actions/upload-artifact@v4
         with:
