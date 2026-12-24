@@ -1,6 +1,6 @@
 # Fireplus Launcher for Android
 
-This directory is the beginning of the Android port. The original application in the repository is a Novus desktop application and is not directly buildable as an Android app.
+This directory contains the native Android port work. The original Novus desktop application remains preserved in the repository; the Android module is being ported feature by feature and is not yet a complete Minecraft launcher.
 
 ## Build the Android shell
 
@@ -13,8 +13,19 @@ gradle :app:assembleDebug
 
 The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Porting status
+## Current Android progress
 
-The current Android module only provides a native application shell. It does **not** yet implement Minecraft account authentication, version installation, mod-loader installation, Java runtime management, game launching, or the desktop app's other backend features.
+Implemented in the native Android module:
+- Loads the official Mojang version manifest.
+- Shows the latest release and snapshot lists with a category toggle.
+- Lets the user select a version.
+- Downloads and saves that version's official JSON metadata under the app's private `files/version-metadata` directory.
 
-Those features need to be ported and tested individually using Android-compatible APIs. The desktop Novus sources are intentionally preserved.
+Not yet implemented or device-verified:
+- Microsoft account authentication.
+- Downloading and assembling the Minecraft client, libraries and assets.
+- Java runtime provisioning and game process launch.
+- Fabric, Forge, NeoForge and Quilt installation.
+- Mods, worlds, resource packs and parity with the original desktop UI.
+
+A successful APK build only verifies compilation; it does not imply that the remaining launcher features work.
