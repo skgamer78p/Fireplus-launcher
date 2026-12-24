@@ -21,12 +21,13 @@ The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 - Downloads the official Minecraft client JAR.
 - Downloads library artifacts listed in the version metadata.
 - Downloads the version's asset-index JSON.
+- Downloads asset objects into Mojang's hash-based directory layout.
+- Verifies asset SHA-1 hashes and reuses already verified files.
 - Verifies SHA-1 checksums when Mojang provides them.
 - Stores downloaded files in the app's private files directory.
 
 ## Still required before this is a playable launcher
 
-- Download the actual asset objects referenced by the asset index.
 - Apply platform-specific library rules and acquire required native libraries.
 - Provision a compatible Java runtime for Android.
 - Implement Microsoft account authentication and token refresh.
