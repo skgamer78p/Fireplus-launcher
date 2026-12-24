@@ -1,4 +1,4 @@
-# VoltLauncher CurseForge Bridge
+# Fireplus Launcher CurseForge Bridge
 
 CurseForge's API requires a per-developer key. Distributing that key inside the launcher would
 hand it to every user, so this standalone native [Novus](https://github.com/ezTxmMC/novus) service
@@ -53,12 +53,12 @@ On startup the bridge prints whether the key was loaded and whether CurseForge a
 | `CACHE_TTL_SECONDS`  | `300`                                                    | In-memory TTL cache lifetime (max 500 entries)                          |
 | `REQUEST_TIMEOUT_MS` | `20000`                                                  | Upstream request timeout in milliseconds                                |
 | `ALLOWED_ORIGINS`    | `*`                                                      | CORS origin (`*` or comma-separated allowlist)                          |
-| `BRIDGE_USER_AGENT`  | `VoltLauncher-Bridge/0.3.0 (+https://volt-launcher.app)` | Outbound `User-Agent` header                                            |
+| `BRIDGE_USER_AGENT`  | `Fireplus Launcher-Bridge/0.3.0 (+https://volt-launcher.app)` | Outbound `User-Agent` header                                            |
 | `WORKERS`            | `16`                                                     | Concurrent worker threads handling connections (1..128)                 |
 
 ## Endpoints
 
-The bridge mirrors CurseForge's own routes so it stays thin and stable — VoltLauncher does all
+The bridge mirrors CurseForge's own routes so it stays thin and stable — Fireplus Launcher does all
 normalisation. It adds authentication, a thread-safe TTL cache, gzip compression, CORS and two
 conveniences (`/health` and inlined `descriptionHtml`):
 
