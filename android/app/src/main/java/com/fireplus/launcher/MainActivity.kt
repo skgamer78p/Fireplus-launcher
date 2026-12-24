@@ -300,6 +300,7 @@ class MainActivity : Activity() {
                     status.text = "Minecraft $id files downloaded: client + $downloaded libraries + asset index. Assets and runtime still needed."
                     selectionInfo.text = "Installed files for Minecraft $id\nClient: ${clientFile.length() / (1024 * 1024)} MB\nLibraries: $downloaded downloaded, $skipped unavailable."
                     installFiles.isEnabled = true
+                    downloadAssets.isEnabled = assetIndex != null
                     downloadMetadata.isEnabled = true
                     Toast.makeText(this, "Minecraft files downloaded", Toast.LENGTH_LONG).show()
                 }
