@@ -6,7 +6,7 @@ import src/config
 import src/curseforge
 import src/server
 
-// VoltLauncher CurseForge Bridge — standalone native Novus HTTP proxy.
+// Fireplus Launcher CurseForge Bridge — standalone native Novus HTTP proxy.
 // Holds the CurseForge developer API key outside the desktop launcher, adds
 // in-memory TTL caching, CORS, gzip compression, and clean error diagnostics.
 
@@ -38,7 +38,7 @@ define class StartupKeyCheck {
 }
 
 method printUsage() {
-    println "VoltLauncher CurseForge Bridge v" + BRIDGE_VERSION
+    println "Fireplus Launcher CurseForge Bridge v" + BRIDGE_VERSION
     println ""
     println "Usage: volt-bridge [options]"
     println ""
