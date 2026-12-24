@@ -1,8 +1,8 @@
 # Fireplus Launcher for Android
 
-This directory contains the native Android port work. The original Novus desktop application remains preserved in the repository; the Android module is being ported feature by feature and is not yet a complete Minecraft launcher.
+This directory contains the native Android port work. The original Novus desktop application remains preserved in the repository. The Android module is being ported feature by feature and is not yet a complete Minecraft launcher.
 
-## Build the Android shell
+## Build
 
 Requirements: JDK 17, Android SDK platform 35 and Gradle 8.9.
 
@@ -13,19 +13,26 @@ gradle :app:assembleDebug
 
 The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Current Android progress
+## Implemented in the native Android module
 
-Implemented in the native Android module:
-- Loads the official Mojang version manifest.
-- Shows the latest release and snapshot lists with a category toggle.
-- Lets the user select a version.
-- Downloads and saves that version's official JSON metadata under the app's private `files/version-metadata` directory.
+- Loads Mojang's official version manifest.
+- Shows release and snapshot lists and lets the user select a version.
+- Downloads and saves the selected version's JSON metadata.
+- Downloads the official Minecraft client JAR.
+- Downloads library artifacts listed in the version metadata.
+- Downloads the version's asset-index JSON.
+- Verifies SHA-1 checksums when Mojang provides them.
+- Stores downloaded files in the app's private files directory.
 
-Not yet implemented or device-verified:
-- Microsoft account authentication.
-- Downloading and assembling the Minecraft client, libraries and assets.
-- Java runtime provisioning and game process launch.
-- Fabric, Forge, NeoForge and Quilt installation.
-- Mods, worlds, resource packs and parity with the original desktop UI.
+## Still required before this is a playable launcher
 
-A successful APK build only verifies compilation; it does not imply that the remaining launcher features work.
+- Download the actual asset objects referenced by the asset index.
+- Apply platform-specific library rules and acquire required native libraries.
+- Provision a compatible Java runtime for Android.
+- Implement Microsoft account authentication and token refresh.
+- Implement Fabric, Forge, NeoForge and Quilt installation.
+- Build the launch command, process output and game lifecycle handling.
+- Add worlds, mods, resource packs, settings and parity with the original desktop UI.
+- Test on physical Android devices.
+
+A successful APK build verifies compilation only; it does not prove the game can launch.
