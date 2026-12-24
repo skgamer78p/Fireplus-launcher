@@ -1,4 +1,4 @@
-# VoltLauncher
+# Fireplus Launcher
 
 A modern, native Minecraft launcher written completely in [Novus](https://github.com/ezTxmMC/novus) —
 combining backend and `.nvh` + [nvh-tailwindcss](https://github.com/ezTxmMC/nvh-tailwindcss) frontend
