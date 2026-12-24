@@ -68,26 +68,21 @@ jobs:
       - name: Generate Android Gradle project from the original Fireplus Launcher
         run: novusc bundle -f apk --offline --quiet -o dist-android
 
-      - name: Add Google Maven to generated Android plugin repositories
+      - name: Configure Google Maven for Android Gradle plugins
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          root = Path("dist-android/fireplus-launcher-android")
-          candidates = list(root.glob("settings.gradle")) + list(root.glob("settings.gradle.kts"))
-          if not candidates:
-              raise SystemExit("Generated Android settings.gradle was not found")
-          for settings in candidates:
-              source = settings.read_text()
-              if "google()" not in source:
-                  if "gradlePluginPortal()" not in source:
-                      raise SystemExit(f"No plugin repository block found in {settings}")
-                  source = source.replace("gradlePluginPortal()", "google()\\n        gradlePluginPortal()", 1)
-                  settings.write_text(source)
-          PY
+          cat > "$RUNNER_TEMP/android-plugin-repositories.gradle" <<'EOF'
+          gradle.beforeSettings { settings ->
+              settings.pluginManagement.repositories {
+                  google()
+                  gradlePluginPortal()
+                  mavenCentral()
+              }
+          }
+          EOF
 
       - name: Build Android APK
         run: |
-          gradle -p dist-android/fireplus-launcher-android assembleDebug --stacktrace
+          gradle -I "$RUNNER_TEMP/android-plugin-repositories.gradle" -p dist-android/fireplus-launcher-android assembleDebug --stacktrace
           find dist-android -type f -name '*.apk' -print
 
       - name: Upload APK
