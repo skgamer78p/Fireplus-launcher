@@ -1,6 +1,6 @@
 package shared
 
-// German and English translations for VoltLauncher UI.
+// German and English translations for Fireplus Launcher UI.
 
 var uiLang = "de"
 
@@ -49,12 +49,12 @@ private final TR_DE = {
     "common.no": "Nein",
 
     "login.heading": "Mit Microsoft anmelden",
-    "login.lead": "VoltLauncher benötigt ein Microsoft-Konto mit Minecraft: Java Edition. Deine Zugangsdaten werden nur lokal gespeichert.",
+    "login.lead": "Fireplus Launcher benötigt ein Microsoft-Konto mit Minecraft: Java Edition. Deine Zugangsdaten werden nur lokal gespeichert.",
     "login.start": "Microsoft-Anmeldung öffnen",
     "login.step2": "Melde dich im Browser an. Kopiere danach die finale Adresszeile (https://login.live.com/oauth20_desktop.srf?code=...) und füge sie hier ein:",
     "login.placeholder": "Redirect-URL oder Code einfügen...",
     "login.complete": "Anmeldung abschließen",
-    "login.privacy": "Tokens werden verschlüsselt im lokalen VoltLauncher-Datenordner gespeichert und niemals an Dritte gesendet.",
+    "login.privacy": "Tokens werden verschlüsselt im lokalen Fireplus Launcher-Datenordner gespeichert und niemals an Dritte gesendet.",
     "login.running": "Anmeldung bei Microsoft läuft...",
     "login.openAgain": "Link erneut im Browser öffnen",
 
@@ -257,8 +257,8 @@ private final TR_DE = {
     "accounts.manage": "Konten verwalten",
 
     "news.title": "Neuigkeiten",
-    "news.subtitle": "VoltLauncher-Updates und offizielle Minecraft: Java Edition Release-Patchnotes.",
-    "news.tab.volt": "VoltLauncher",
+    "news.subtitle": "Fireplus Launcher-Updates und offizielle Minecraft: Java Edition Release-Patchnotes.",
+    "news.tab.volt": "Fireplus Launcher",
     "news.tab.minecraft": "Minecraft: Java Edition",
     "news.tab.snapshots": "Java Edition Snapshots",
     "news.refresh": "Aktualisieren",
@@ -278,10 +278,10 @@ private final TR_DE = {
     "news.noMatches": "Keine passenden Patchnotes gefunden.",
     "news.allLoaded": "Alle Einträge erreicht",
     "news.scrollTop": "Ganz nach oben scrollen",
-    "news.voltEmpty": "Noch keine VoltLauncher-Neuigkeiten",
+    "news.voltEmpty": "Noch keine Fireplus Launcher-Neuigkeiten",
     "news.voltEmptyHint": "Lege Markdown-Dateien (*.md) im Ordner news/ dieses Projekts an.",
     "news.soon": "Neuigkeiten folgen bald",
-    "news.desc": "Hier erscheinen künftig Minecraft-Changelogs und VoltLauncher-Ankündigungen.",
+    "news.desc": "Hier erscheinen künftig Minecraft-Changelogs und Fireplus Launcher-Ankündigungen.",
 
     "settings.title": "Einstellungen",
     "settings.subtitle": "Globale Launcher-, Darstellungs-, Spiel-, Java- und System-Einstellungen.",
@@ -326,7 +326,7 @@ private final TR_DE = {
     "settings.gen.multiProfile": "Mehrere Profile gleichzeitig erlauben",
     "settings.gen.multiProfileDesc": "Erlaubt das parallele Starten mehrerer Minecraft-Instanzen.",
     "settings.gen.closeOnLaunch": "Launcher beim Spielstart minimieren",
-    "settings.gen.closeOnLaunchDesc": "Minimiert VoltLauncher automatisch, sobald Minecraft startet.",
+    "settings.gen.closeOnLaunchDesc": "Minimiert Fireplus Launcher automatisch, sobald Minecraft startet.",
     "settings.gen.openLogs": "Live-Logfenster beim Start öffnen",
     "settings.gen.openLogsDesc": "Öffnet automatisch das Konsolen-Fenster für jede gestartete Instanz.",
 
@@ -389,10 +389,10 @@ private final TR_DE = {
     "settings.java.pathHint": "Leer lassen für automatische Auswahl pro Minecraft-Version.",
     "settings.java.clearPath": "Automatisch",
     "settings.java.temurinTitle": "Temurin Java (JDK) installieren",
-    "settings.java.temurinHint": "VoltLauncher wählt automatisch die passende Java-Version pro Minecraft-Version (z. B. Java 25 für MC 26.x+).",
+    "settings.java.temurinHint": "Fireplus Launcher wählt automatisch die passende Java-Version pro Minecraft-Version (z. B. Java 25 für MC 26.x+).",
     "settings.java.detected": "Erkannte Runtimes",
     "settings.java.noDetected": "Noch keine Java-Runtimes erkannt.",
-    "settings.java.managedBadge": "VoltLauncher",
+    "settings.java.managedBadge": "Fireplus Launcher",
     "settings.java.systemBadge": "System",
     "settings.java.pinnedBadge": "Standard für Java",
     "settings.java.pinMajor": "Für Java",
@@ -425,7 +425,7 @@ private final TR_DE = {
     "settings.upd.installNow": "Jetzt aktualisieren",
     "settings.upd.downloading": "Update wird heruntergeladen...",
     "settings.upd.installing": "Installiere Update...",
-    "settings.upd.restarting": "Update installiert — VoltLauncher startet neu...",
+    "settings.upd.restarting": "Update installiert — Fireplus Launcher startet neu...",
     "settings.upd.downloaded": "Heruntergeladen & verifiziert:",
     "settings.upd.retryInstall": "Installieren & neu starten",
     "settings.upd.installFailed": "Update-Installation fehlgeschlagen",
@@ -433,10 +433,10 @@ private final TR_DE = {
     "settings.upd.noAsset": "Für diese Plattform ist kein automatischer Download hinterlegt.",
     "settings.upd.devBuild": "Dev",
     "settings.upd.prerelease": "Pre-Release",
-    "settings.upd.availableToast": "Update verfügbar: VoltLauncher",
+    "settings.upd.availableToast": "Update verfügbar: Fireplus Launcher",
     "settings.upd.openRelease": "Release-Seite öffnen",
     "settings.upd.auto": "Automatisch nach Updates suchen",
-    "settings.upd.autoDesc": "Prüft beim Start im Hintergrund auf neue VoltLauncher-Versionen.",
+    "settings.upd.autoDesc": "Prüft beim Start im Hintergrund auf neue Fireplus Launcher-Versionen.",
     "settings.upd.beta": "Beta- & Dev-Versionen einbeziehen",
     "settings.upd.betaDesc": "Erhalte Vorabversionen mit neuen Features vor dem regulären Release.",
 
@@ -647,12 +647,12 @@ private final TR_EN = {
     "common.no": "No",
 
     "login.heading": "Sign in with Microsoft",
-    "login.lead": "VoltLauncher requires a Microsoft account owning Minecraft: Java Edition. Credentials are stored locally only.",
+    "login.lead": "Fireplus Launcher requires a Microsoft account owning Minecraft: Java Edition. Credentials are stored locally only.",
     "login.start": "Open Microsoft Sign-In",
     "login.step2": "Sign in in your browser. Then copy the final address bar URL (https://login.live.com/oauth20_desktop.srf?code=...) and paste it below:",
     "login.placeholder": "Paste redirect URL or code...",
     "login.complete": "Complete Sign-In",
-    "login.privacy": "Tokens are encrypted in your local VoltLauncher data folder and never sent to third parties.",
+    "login.privacy": "Tokens are encrypted in your local Fireplus Launcher data folder and never sent to third parties.",
     "login.running": "Signing in with Microsoft...",
     "login.openAgain": "Open link in browser again",
 
@@ -855,8 +855,8 @@ private final TR_EN = {
     "accounts.manage": "Manage accounts",
 
     "news.title": "News",
-    "news.subtitle": "VoltLauncher releases and official Minecraft: Java Edition update patch notes.",
-    "news.tab.volt": "VoltLauncher",
+    "news.subtitle": "Fireplus Launcher releases and official Minecraft: Java Edition update patch notes.",
+    "news.tab.volt": "Fireplus Launcher",
     "news.tab.minecraft": "Minecraft: Java Edition",
     "news.tab.snapshots": "Java Edition Snapshots",
     "news.refresh": "Refresh",
@@ -876,10 +876,10 @@ private final TR_EN = {
     "news.noMatches": "No matching patch notes found.",
     "news.allLoaded": "Reached the end",
     "news.scrollTop": "Scroll to top",
-    "news.voltEmpty": "No VoltLauncher news yet",
+    "news.voltEmpty": "No Fireplus Launcher news yet",
     "news.voltEmptyHint": "Add Markdown files (*.md) to this project's news/ folder.",
     "news.soon": "News coming soon",
-    "news.desc": "Minecraft changelogs and VoltLauncher announcements will appear here.",
+    "news.desc": "Minecraft changelogs and Fireplus Launcher announcements will appear here.",
 
     "settings.title": "Settings",
     "settings.subtitle": "Global launcher, appearance, game, Java and system settings.",
@@ -924,7 +924,7 @@ private final TR_EN = {
     "settings.gen.multiProfile": "Allow multiple profiles at once",
     "settings.gen.multiProfileDesc": "Lets you run multiple Minecraft instances side by side.",
     "settings.gen.closeOnLaunch": "Minimize launcher on game start",
-    "settings.gen.closeOnLaunchDesc": "Automatically minimizes VoltLauncher once Minecraft launches.",
+    "settings.gen.closeOnLaunchDesc": "Automatically minimizes Fireplus Launcher once Minecraft launches.",
     "settings.gen.openLogs": "Open live logs window on launch",
     "settings.gen.openLogsDesc": "Automatically opens the console window for every launched instance.",
 
@@ -987,10 +987,10 @@ private final TR_EN = {
     "settings.java.pathHint": "Leave blank to automatically pick the right Java per Minecraft version.",
     "settings.java.clearPath": "Auto",
     "settings.java.temurinTitle": "Install Temurin Java (JDK)",
-    "settings.java.temurinHint": "VoltLauncher automatically picks the matching Java runtime per Minecraft version (e.g. Java 25 for MC 26.x+).",
+    "settings.java.temurinHint": "Fireplus Launcher automatically picks the matching Java runtime per Minecraft version (e.g. Java 25 for MC 26.x+).",
     "settings.java.detected": "Detected Runtimes",
     "settings.java.noDetected": "No Java runtimes detected yet.",
-    "settings.java.managedBadge": "VoltLauncher",
+    "settings.java.managedBadge": "Fireplus Launcher",
     "settings.java.systemBadge": "System",
     "settings.java.pinnedBadge": "Default for Java",
     "settings.java.pinMajor": "Use for Java",
@@ -1023,7 +1023,7 @@ private final TR_EN = {
     "settings.upd.installNow": "Update now",
     "settings.upd.downloading": "Downloading update...",
     "settings.upd.installing": "Installing update...",
-    "settings.upd.restarting": "Update installed — restarting VoltLauncher...",
+    "settings.upd.restarting": "Update installed — restarting Fireplus Launcher...",
     "settings.upd.downloaded": "Downloaded & verified:",
     "settings.upd.retryInstall": "Install & restart",
     "settings.upd.installFailed": "Update installation failed",
@@ -1031,10 +1031,10 @@ private final TR_EN = {
     "settings.upd.noAsset": "No automatic download is published for this platform.",
     "settings.upd.devBuild": "Dev",
     "settings.upd.prerelease": "Pre-release",
-    "settings.upd.availableToast": "Update available: VoltLauncher",
+    "settings.upd.availableToast": "Update available: Fireplus Launcher",
     "settings.upd.openRelease": "Open release page",
     "settings.upd.auto": "Check for updates automatically",
-    "settings.upd.autoDesc": "Checks in the background on startup for new VoltLauncher releases.",
+    "settings.upd.autoDesc": "Checks in the background on startup for new Fireplus Launcher releases.",
     "settings.upd.beta": "Include beta & dev builds",
     "settings.upd.betaDesc": "Receive early pre-releases with upcoming features before stable release.",
 
