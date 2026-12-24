@@ -4,7 +4,7 @@ import src/ui/shared
 import src/ui/views
 import src/ui/pages
 
-// Root VoltLauncher Application shell:
+// Root Fireplus Launcher Application shell:
 // - Auth Gate -> LoginView when no Microsoft account is signed in
 // - Isolated <TopHud> handles all live job progress & running game badges so background jobs
 //   NEVER cause full-page DOM morphs or freeze the main views!
@@ -208,7 +208,7 @@ method tailwindTag(): string {
 }
 ?>
 <head>
-    <title>VoltLauncher</title>
+    <title>Fireplus Launcher</title>
     {@html tailwindTag()}
     {@html shared.clientHelperScript()}
 </head>
