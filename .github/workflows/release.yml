@@ -81,7 +81,7 @@ jobs:
             gh release upload "$GITHUB_REF_NAME" assets/* --clobber
           else
             gh release create "$GITHUB_REF_NAME" assets/* \
-              --verify-tag --title "VoltLauncher $GITHUB_REF_NAME" --generate-notes "${PRERELEASE[@]}"
+              --verify-tag --title "Fireplus Launcher $GITHUB_REF_NAME" --generate-notes "${PRERELEASE[@]}"
           fi
 
   macos-followup:
