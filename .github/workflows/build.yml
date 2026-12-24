@@ -1,4 +1,4 @@
-# Reusable core build & bundle workflow for the unified native Novus VoltLauncher app.
+# Reusable core build & bundle workflow for the unified native Novus Fireplus Launcher app.
 # Uses `novusc bundle` (Novus v0.1.0-pre.alpha.11+) with project.nv metadata & app icon
 # to build and package installers/archives for Linux (x64, arm64) and Windows (x64, arm64),
 # uploading assets-* artifacts for release.yml and beta.yml.
@@ -82,7 +82,7 @@ jobs:
             python3 scripts/set-version.py --set "${{ inputs.version }}"
           fi
           VERSION="$(python3 scripts/set-version.py --get)"
-          echo "Building VoltLauncher $VERSION"
+          echo "Building Fireplus Launcher $VERSION"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Typecheck, refresh embedded assets & smoke test
