@@ -115,14 +115,9 @@ jobs:
               exit 1
             fi
 
-      - name: Build native Android port module
-        run: gradle -I "$RUNNER_TEMP/android-plugin-repositories.gradle" -p android assembleDebug --stacktrace
-
       - name: Upload APKs
         uses: actions/upload-artifact@v4
         with:
           name: fireplus-launcher-android
-          path: |
-            dist-android/fireplus-launcher-android/app/build/outputs/apk/debug/*.apk
-            android/app/build/outputs/apk/debug/*.apk
+          path: dist-android/fireplus-launcher-android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
