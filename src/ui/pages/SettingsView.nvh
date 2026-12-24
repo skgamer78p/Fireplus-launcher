@@ -1117,7 +1117,7 @@ method storageItemLabel(string itemId): string {
 
 method copyDiagnostics() {
     var lines = [
-        "VoltLauncher v" + shared.strOf(sysInfo, "launcherVersion", core.version()),
+        "Fireplus Launcher v" + shared.strOf(sysInfo, "launcherVersion", core.version()),
         "OS: " + shared.strOf(sysInfo, "os", "?") + " (" + shared.strOf(sysInfo, "arch", "?") + ")",
         "CPU: " + shared.intOf(sysInfo, "cpuCores", 0) + " cores",
         "RAM: " + formatRamGb(shared.intOf(sysInfo, "availableMemoryMb", 0)) + " free / " + formatRamGb(hostTotalRamMb()) + " total",
@@ -1207,7 +1207,7 @@ method resetAllSettings() {
         </nav>
 
         <div class="mt-auto hidden min-w-0 overflow-hidden rounded-xl border border-line bg-surface-2 px-3 py-2.5 text-[11.5px] text-subtle md:block">
-            <div class="truncate font-semibold text-fg">VoltLauncher v{shared.strOf(sysInfo, "launcherVersion", core.version())}</div>
+            <div class="truncate font-semibold text-fg">Fireplus Launcher v{shared.strOf(sysInfo, "launcherVersion", core.version())}</div>
             <div class="mt-0.5 truncate">{shared.strOf(sysInfo, "os", "linux")} &middot; {shared.strOf(sysInfo, "arch", "x64")} &middot; {formatRamGb(hostTotalRamMb())}</div>
         </div>
     </aside>
@@ -1793,7 +1793,7 @@ method resetAllSettings() {
                         <div class="flex flex-wrap items-center justify-between gap-3">
                             <div class="min-w-0">
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span class="text-[15.5px] font-bold">VoltLauncher v{shared.strOf(updateInfo, "currentVersion", core.version())}</span>
+                                    <span class="text-[15.5px] font-bold">Fireplus Launcher v{shared.strOf(updateInfo, "currentVersion", core.version())}</span>
                                     {#if updateAvail}
                                         <span class="rounded-md border border-success/35 bg-success-soft px-2 py-0.5 text-[11px] font-semibold text-success">v{shared.strOf(updateInfo, "latestVersion", "")}</span>
                                         {#if updateChannel == "dev"}
