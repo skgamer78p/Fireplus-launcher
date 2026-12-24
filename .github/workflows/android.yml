@@ -5,7 +5,11 @@ on:
   push:
     branches: [android-port]
     paths:
-      - "android/**"
+      - "src/**"
+      - "project.nv"
+      - "public/**"
+      - "styles/**"
+      - "scripts/**"
       - ".github/workflows/android.yml"
 
 permissions:
@@ -24,18 +28,51 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Set up Android SDK and NDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platforms;android-34
+            build-tools;34.0.0
+            ndk;26.1.10909125
+            cmake;3.22.1
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
 
-      - name: Build debug APK
-        working-directory: android
-        run: gradle :app:assembleDebug
+      - name: Cache Novus toolchain
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/novus-bin
+          key: novus-v0.1.0-pre.alpha.11-${{ runner.os }}-${{ runner.arch }}
+
+      - name: Install Novus compiler
+        env:
+          NOVUS_VERSION: v0.1.0-pre.alpha.11
+          NOVUS_BIN_DIR: ${{ runner.temp }}/novus-bin
+        run: |
+          bash scripts/install-novus.sh
+          echo "$NOVUS_BIN_DIR" >> "$GITHUB_PATH"
+
+      - name: Cache Novus dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.novus/deps
+          key: novus-deps-${{ hashFiles('project.nv') }}
+
+      - name: Fetch project dependencies
+        run: novusc deps
+
+      - name: Build the original Fireplus Launcher as an Android APK
+        run: |
+          novusc bundle -f apk --offline --quiet -o dist-android
+          find dist-android -maxdepth 3 -type f -name '*.apk' -print
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: fireplus-launcher-android-debug
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: fireplus-launcher-android
+          path: dist-android/*.apk
           if-no-files-found: error
