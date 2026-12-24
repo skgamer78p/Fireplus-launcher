@@ -77,6 +77,10 @@ jobs:
                   gradlePluginPortal()
                   mavenCentral()
               }
+              settings.dependencyResolutionManagement.repositories {
+                  google()
+                  mavenCentral()
+              }
           }
           EOF
 
