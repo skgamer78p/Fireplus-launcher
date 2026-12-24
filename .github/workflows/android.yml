@@ -63,14 +63,17 @@ jobs:
       - name: Fetch project dependencies
         run: novusc deps
 
-      - name: Build the original Fireplus Launcher as an Android APK
+      - name: Generate Android Gradle project from the original launcher
+        run: novusc bundle -f apk --offline --quiet -o dist-android
+
+      - name: Build installable Android APK
         run: |
-          novusc bundle -f apk --offline --quiet -o dist-android
-          find dist-android -maxdepth 3 -type f -name '*.apk' -print
+          gradle -p dist-android/fireplus-launcher-android assembleDebug
+          find dist-android/fireplus-launcher-android -type f -name '*.apk' -print
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: fireplus-launcher-android
-          path: dist-android/*.apk
+          path: dist-android/fireplus-launcher-android/**/build/outputs/apk/**/*.apk
           if-no-files-found: error
