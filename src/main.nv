@@ -17,7 +17,7 @@ import src/ui/shared
 import src/ui/views
 import src/ui/pages
 
-// VoltLauncher — unified single-binary Novus application (backend + .nvh/Tailwind UI).
+// Fireplus Launcher — unified single-binary Novus application (backend + .nvh/Tailwind UI).
 //
 // Direct start (native desktop window):
 //   novusc run
@@ -51,7 +51,7 @@ method runBuildCssMode(): integer {
 
 method resolveDataDir(string option): string {
     if (option == "" || option == "true") {
-        return path.absolute(path.join(os.home(), ".voltlauncher"))
+        return path.absolute(path.join(os.home(), ".Fireplus Launcher"))
     }
     return path.absolute(option)
 }
@@ -72,7 +72,7 @@ method runLogsWindowMode(string dataDir, string profileId, bool devtools): integ
     os.catchInterrupt()
     web.page("/", LogsWindowView())
     web.tick(2000)
-    web.window("VoltLauncher Logs", 980, 640, {
+    web.window("Fireplus Launcher Logs", 980, 640, {
         "devtools": devtools,
         "fallback": false,
         "iconBase64": shared.appIconBase64()
@@ -131,7 +131,7 @@ method runDesktopWindow(bool serveMode, string portText, bool devtools): integer
     var winState = shared.loadWindowState()
     var winWidth = shared.intOf(winState, "width", 1280)
     var winHeight = shared.intOf(winState, "height", 820)
-    web.window("VoltLauncher", winWidth, winHeight, {
+    web.window("Fireplus Launcher", winWidth, winHeight, {
         "devtools": devtools,
         "fallback": true,
         "iconBase64": shared.appIconBase64()
