@@ -157,32 +157,6 @@ class MainActivity : Activity() {
             ).apply { bottomMargin = 10 })
         }
 
-        fun featureTile(title: String, detail: String, icon: String, action: () -> Unit) {
-            val tile = LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                setPadding(14, 14, 12, 14)
-                background = rounded(surface, 16f, Color.rgb(38, 47, 65))
-                isClickable = true
-                isFocusable = true
-                setOnClickListener { action() }
-            }
-            tile.addView(label(icon, 20f, accent, true))
-            tile.addView(label(title, 13f, Color.WHITE, true).apply { setPadding(0, 10, 0, 0) })
-            tile.addView(label(detail, 10f, muted).apply { setPadding(0, 4, 0, 0) })
-            tile.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-            tile.minimumHeight = (104 * resources.displayMetrics.density).toInt()
-            tile.setPadding(14, 13, 10, 13)
-            tile.tag = action
-            tile.setOnClickListener { action() }
-            tile.background = rounded(surface, 16f, Color.rgb(38, 47, 65))
-            tile.setOnTouchListener { view, event ->
-                if (event.action == android.view.MotionEvent.ACTION_UP) view.performClick()
-                false
-            }
-            tile.setOnClickListener { action() }
-            pendingTiles.add(tile)
-        }
-
         fun rowTiles(first: View, second: View) {
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             row.addView(first, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
@@ -195,7 +169,6 @@ class MainActivity : Activity() {
             addGap(10)
         }
 
-        val pendingTiles = mutableListOf<View>()
         status = label("Connecting to Mojang…", 11f, muted)
         status.setPadding(0, 8, 0, 10)
         filter = styledButton("Show snapshots", false) {
@@ -219,7 +192,6 @@ class MainActivity : Activity() {
 
         fun showPage(page: String) {
             content.removeAllViews()
-            pendingTiles.clear()
             when (page) {
                 "Home" -> {
                     heading("Your game starts here", "A fresh home for your Minecraft Java experience.")
