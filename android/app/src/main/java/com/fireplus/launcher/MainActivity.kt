@@ -36,50 +36,79 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = Color.rgb(13, 16, 23)
-        window.navigationBarColor = Color.rgb(13, 16, 23)
+        val bg = Color.rgb(10, 12, 19)
+        val surface = Color.rgb(19, 23, 34)
+        val panel = Color.rgb(26, 32, 46)
+        val muted = Color.rgb(151, 163, 184)
+        val accent = Color.rgb(255, 119, 55)
+        window.statusBarColor = bg
+        window.navigationBarColor = bg
+
+        fun label(value: String, size: Float, color: Int, bold: Boolean = false): TextView =
+            TextView(this).apply {
+                text = value
+                textSize = size
+                setTextColor(color)
+                if (bold) typeface = android.graphics.Typeface.DEFAULT_BOLD
+            }
+
+        fun rounded(color: Int, radius: Float = 18f, stroke: Int? = null) =
+            android.graphics.drawable.GradientDrawable().apply {
+                setColor(color)
+                cornerRadius = radius * resources.displayMetrics.density
+                if (stroke != null) setStroke((1 * resources.displayMetrics.density).toInt(), stroke)
+            }
+
+        fun styledButton(value: String, filled: Boolean = false, action: () -> Unit): Button =
+            Button(this).apply {
+                text = value
+                isAllCaps = false
+                textSize = 13f
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
+                setTextColor(if (filled) Color.WHITE else Color.rgb(225, 231, 242))
+                background = rounded(if (filled) accent else panel, 14f,
+                    if (filled) null else Color.rgb(48, 58, 77))
+                setPadding(18, 7, 18, 7)
+                setOnClickListener { action() }
+            }
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.rgb(13, 16, 23))
+            setBackgroundColor(bg)
         }
+
         val header = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(20, 20, 20, 14)
-            setBackgroundColor(Color.rgb(20, 24, 34))
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(20, 18, 20, 16)
         }
-        header.addView(TextView(this).apply {
-            text = "FIREPLUS"
-            textSize = 12f
-            letterSpacing = 0.22f
-            setTextColor(Color.rgb(115, 190, 255))
-        })
-        header.addView(TextView(this).apply {
-            text = "Launcher"
-            textSize = 27f
-            typeface = android.graphics.Typeface.DEFAULT_BOLD
-            setTextColor(Color.WHITE)
-            setPadding(0, 3, 0, 2)
-        })
-        header.addView(TextView(this).apply {
-            text = "Minecraft Java Edition • Android"
-            textSize = 12f
-            setTextColor(Color.rgb(155, 165, 183))
+        val brandColumn = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        brandColumn.addView(label("FIREPLUS", 11f, accent, true))
+        brandColumn.addView(label("Launcher", 25f, Color.WHITE, true).apply { setPadding(0, 1, 0, 0) })
+        brandColumn.addView(label("MINECRAFT JAVA • ANDROID", 9f, muted, true).apply { letterSpacing = 0.12f })
+        header.addView(brandColumn, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        header.addView(label("FP", 14f, Color.WHITE, true).apply {
+            gravity = Gravity.CENTER
+            background = rounded(Color.rgb(54, 39, 43), 24f, Color.rgb(112, 67, 53))
+            setPadding(13, 10, 13, 10)
         })
         root.addView(header, matchWidth())
 
         val navScroll = android.widget.HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
-            setBackgroundColor(Color.rgb(20, 24, 34))
+            setBackgroundColor(surface)
         }
         val nav = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            setPadding(12, 4, 12, 12)
+            setPadding(12, 7, 12, 7)
         }
         navScroll.addView(nav)
         root.addView(navScroll, matchWidth())
 
-        val contentScroll = ScrollView(this).apply { clipToPadding = false }
+        val contentScroll = ScrollView(this).apply {
+            clipToPadding = false
+            isFillViewport = true
+        }
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(18, 18, 18, 28)
@@ -89,147 +118,256 @@ class MainActivity : Activity() {
             ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f
         ))
 
-        fun label(text: String, size: Float = 14f, color: Int = Color.WHITE, bold: Boolean = false): TextView =
-            TextView(this).apply {
-                this.text = text
-                textSize = size
-                setTextColor(color)
-                if (bold) typeface = android.graphics.Typeface.DEFAULT_BOLD
-            }
+        fun addGap(height: Int = 14) {
+            content.addView(View(this), LinearLayout.LayoutParams(1, height))
+        }
 
-        fun card(title: String, subtitle: String, action: (() -> Unit)? = null) {
-            val panel = LinearLayout(this).apply {
+        fun heading(title: String, subtitle: String) {
+            content.addView(label(title, 23f, Color.WHITE, true))
+            content.addView(label(subtitle, 12f, muted).apply { setPadding(0, 5, 0, 0) })
+        }
+
+        fun panel(title: String, subtitle: String, badge: String? = null, action: (() -> Unit)? = null) {
+            val box = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 setPadding(16, 15, 16, 15)
-                setBackgroundColor(Color.rgb(27, 33, 46))
+                background = rounded(panel, 18f, Color.rgb(39, 47, 65))
             }
-            panel.addView(label(title, 16f, Color.WHITE, true))
-            panel.addView(label(subtitle, 12f, Color.rgb(166, 177, 196)).apply { setPadding(0, 6, 0, 0) })
+            val top = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+            }
+            top.addView(label(title, 15f, Color.WHITE, true),
+                LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            if (badge != null) top.addView(label(badge, 9f, accent, true).apply {
+                background = rounded(Color.rgb(57, 37, 34), 20f)
+                setPadding(9, 5, 9, 5)
+            })
+            box.addView(top)
+            box.addView(label(subtitle, 11f, muted).apply { setPadding(0, 7, 0, 0) })
             if (action != null) {
-                val open = Button(this).apply { text = "Open"; setOnClickListener { action() } }
-                panel.addView(open)
+                box.addView(styledButton("Open", false, action).apply {
+                    setPadding(4, 0, 4, 0)
+                }, LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = 9 })
             }
-            val params = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-            params.setMargins(0, 0, 0, 10)
-            content.addView(panel, params)
+            content.addView(box, LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = 10 })
         }
 
-        fun section(title: String, subtitle: String) {
-            content.removeAllViews()
-            content.addView(label(title, 24f, Color.WHITE, true))
-            content.addView(label(subtitle, 13f, Color.rgb(155, 165, 183)).apply { setPadding(0, 5, 0, 18) })
+        fun featureTile(title: String, detail: String, icon: String, action: () -> Unit) {
+            val tile = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(14, 14, 12, 14)
+                background = rounded(surface, 16f, Color.rgb(38, 47, 65))
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { action() }
+            }
+            tile.addView(label(icon, 20f, accent, true))
+            tile.addView(label(title, 13f, Color.WHITE, true).apply { setPadding(0, 10, 0, 0) })
+            tile.addView(label(detail, 10f, muted).apply { setPadding(0, 4, 0, 0) })
+            tile.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            tile.minimumHeight = (104 * resources.displayMetrics.density).toInt()
+            tile.setPadding(14, 13, 10, 13)
+            tile.tag = action
+            tile.setOnClickListener { action() }
+            tile.background = rounded(surface, 16f, Color.rgb(38, 47, 65))
+            tile.setOnTouchListener { view, event ->
+                if (event.action == android.view.MotionEvent.ACTION_UP) view.performClick()
+                false
+            }
+            tile.setOnClickListener { action() }
+            pendingTiles.add(tile)
         }
+
+        fun rowTiles(first: View, second: View) {
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            row.addView(first, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                rightMargin = 6
+            })
+            row.addView(second, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                leftMargin = 6
+            })
+            content.addView(row, matchWidth())
+            addGap(10)
+        }
+
+        val pendingTiles = mutableListOf<View>()
+        status = label("Connecting to Mojang…", 11f, muted)
+        status.setPadding(0, 8, 0, 10)
+        filter = styledButton("Show snapshots", false) {
+            showSnapshots = !showSnapshots
+            filter.text = if (showSnapshots) "Show releases" else "Show snapshots"
+            renderVersions()
+        }
+        refresh = styledButton("Refresh versions", false) { loadManifest() }
+        selectionInfo = label("Choose a Minecraft release to prepare your game.", 11f, muted)
+        selectionInfo.setPadding(0, 10, 0, 8)
+        downloadMetadata = styledButton("Get version metadata", true) { downloadSelectedMetadata() }.apply {
+            isEnabled = false
+        }
+        installFiles = styledButton("Download game files", true) { downloadGameFiles() }.apply {
+            isEnabled = false
+        }
+        downloadAssets = styledButton("Download assets", false) { downloadAssetObjects() }.apply {
+            isEnabled = false
+        }
+        versions = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
 
         fun showPage(page: String) {
+            content.removeAllViews()
+            pendingTiles.clear()
             when (page) {
                 "Home" -> {
-                    section("Welcome back", "Your Minecraft library, downloads and launcher status.")
-                    card("Quick launch", "Choose a game version below. Launching will become available after runtime and sign-in are integrated.")
-                    card("Game installation", "Official Mojang files are downloaded and verified inside the app.")
-                    content.addView(label("VERSION MANAGER", 11f, Color.rgb(115, 190, 255), true).apply { setPadding(0, 10, 0, 10) })
+                    heading("Your game starts here", "A fresh home for your Minecraft Java experience.")
+                    addGap(16)
+                    val hero = LinearLayout(this).apply {
+                        orientation = LinearLayout.VERTICAL
+                        setPadding(18, 20, 18, 18)
+                        background = rounded(Color.rgb(42, 31, 36), 22f, Color.rgb(105, 59, 49))
+                    }
+                    hero.addView(label("FIREPLUS • GAME HUB", 10f, Color.rgb(255, 174, 128), true))
+                    hero.addView(label("Ready for a new world?", 22f, Color.WHITE, true).apply {
+                        setPadding(0, 9, 0, 4)
+                    })
+                    hero.addView(label("Select a version, prepare the game files and launch when the Android runtime is configured.", 11f, Color.rgb(218, 197, 193)))
+                    hero.addView(styledButton("OPEN VERSION MANAGER", true) { showPage("Versions") }.apply {
+                        setPadding(12, 3, 12, 3)
+                    }, LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
+                    ).apply { topMargin = 15 })
+                    content.addView(hero, matchWidth())
+                    addGap(20)
+                    content.addView(label("YOUR LAUNCHER", 10f, accent, true))
+                    addGap(9)
+                    val a = makeTile("Versions", "Releases & snapshots", "01") { showPage("Versions") }
+                    val b = makeTile("Mods & packs", "Content library", "02") { showPage("Mods") }
+                    rowTiles(a, b)
+                    val c = makeTile("Skins", "Player appearance", "03") { showPage("Skins") }
+                    val d = makeTile("Accounts", "Microsoft sign-in", "04") { showPage("Accounts") }
+                    rowTiles(c, d)
+                    addGap(8)
+                    panel("Launcher status", "Official Minecraft version manifest and verified file downloads.", "ANDROID")
                     content.addView(status, matchWidth())
-                    content.addView(filter, matchWidth())
-                    content.addView(refresh, matchWidth())
+                }
+                "Versions" -> {
+                    heading("Version manager", "Choose the Minecraft release you want to prepare.")
+                    addGap()
+                    content.addView(status, matchWidth())
+                    val controls = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+                    controls.addView(filter, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                        rightMargin = 6
+                    })
+                    controls.addView(refresh, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                        leftMargin = 6
+                    })
+                    content.addView(controls, matchWidth())
+                    addGap(8)
                     content.addView(selectionInfo, matchWidth())
                     content.addView(downloadMetadata, matchWidth())
                     content.addView(installFiles, matchWidth())
                     content.addView(downloadAssets, matchWidth())
+                    addGap(12)
+                    content.addView(label("AVAILABLE VERSIONS", 10f, accent, true))
+                    addGap(8)
                     content.addView(versions, matchWidth())
                 }
-                "Profiles" -> {
-                    section("Profiles", "Manage separate Minecraft installations and configurations.")
-                    card("Default profile", "Vanilla • Isolated game directory • Profile management UI")
-                    card("Create profile", "Profile creation and editing controls are coming with the native profile backend.")
-                    card("Saves & worlds", "World folders will be listed here once game-directory integration is added.")
-                }
-                "Discover" -> {
-                    section("Discover", "Explore Minecraft content and community projects.")
-                    card("Modrinth", "Browse mods, resource packs and modpacks.")
-                    card("CurseForge", "Discover community content and curated packs.")
-                    card("Featured content", "Online catalog integration is not connected yet.")
-                }
-                "Packs" -> {
-                    section("Modpacks", "Install and manage curated Minecraft modpacks.")
-                    card("Installed packs", "No modpacks installed yet.")
-                    card("Supported platforms", "Modrinth • CurseForge • FTB • Technic")
+                "Mods" -> {
+                    heading("Mods & modpacks", "Keep your favorite Minecraft content in one place.")
+                    addGap()
+                    panel("Modrinth", "Browse and install compatible mods and modpacks.", "CONTENT")
+                    panel("CurseForge", "Discover community projects and mod collections.", "CONTENT")
+                    panel("Local files", "Importing and installing mod files is not connected in this Android build yet.")
                 }
                 "Skins" -> {
-                    section("Skins", "Manage your Minecraft character appearance.")
-                    card("Current skin", "Sign in with Microsoft to load your Minecraft profile and skin.")
-                    card("Skin library", "Skin upload and selection will be connected to account services.")
+                    heading("Skins & appearance", "Make your Minecraft character yours.")
+                    addGap()
+                    panel("Minecraft skin", "Connect a Microsoft account to load your player profile and skin.")
+                    panel("Skin library", "Skin upload and selection need account integration.")
                 }
                 "Accounts" -> {
-                    section("Accounts", "Connect and manage Minecraft accounts.")
-                    card("Microsoft account", "Secure Microsoft OAuth sign-in is not configured yet.")
-                    card("Account status", "No authenticated Minecraft account is connected.")
-                }
-                "News" -> {
-                    section("News", "Minecraft updates and launcher announcements.")
-                    card("Minecraft updates", "News feed connection will appear here.")
-                    card("Launcher status", "Android UI and official game-file downloads are under active development.")
+                    heading("Your accounts", "Manage the account used for Minecraft.")
+                    addGap()
+                    panel("Microsoft account", "Secure Microsoft sign-in is not configured in this Android port.", "NOT CONNECTED")
+                    panel("Offline profile", "Offline profile support can be added separately from Microsoft authentication.")
                 }
                 "Settings" -> {
-                    section("Settings", "Configure your launcher experience.")
-                    card("Appearance", "Fireplus dark theme • Accent blue")
-                    card("Java runtime", "Android-compatible Java runtime provisioning is still required.")
-                    card("Storage", "Game data is stored in the app's private files directory.")
-                    card("About Fireplus", "Fireplus Launcher • Android port")
+                    heading("Launcher settings", "Configure the essentials for your device.")
+                    addGap()
+                    panel("Memory & performance", "Memory limits and runtime tuning will be available after Java runtime integration.")
+                    panel("Java runtime", "An Android-compatible Java runtime and native libraries are still required.")
+                    panel("Storage", "Game files are stored in the app's private storage.")
+                    panel("About", "FirePlus Launcher • Android edition")
                 }
             }
         }
 
-        val pages = listOf("Home", "Profiles", "Discover", "Packs", "Skins", "Accounts", "News", "Settings")
-        pages.forEach { page ->
-            val tab = Button(this).apply {
-                text = page
-                isAllCaps = false
+        fun addNav(name: String) {
+            val tab = TextView(this).apply {
+                text = name
                 textSize = 12f
-                setTextColor(Color.WHITE)
-                setOnClickListener { showPage(page) }
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
+                setTextColor(if (name == "Home") accent else muted)
+                gravity = Gravity.CENTER
+                setPadding(15, 12, 15, 12)
+                background = rounded(Color.TRANSPARENT, 20f)
+                setOnClickListener {
+                    for (i in 0 until nav.childCount) {
+                        (nav.getChildAt(i) as? TextView)?.setTextColor(muted)
+                    }
+                    setTextColor(accent)
+                    showPage(name)
+                }
             }
-            nav.addView(tab, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, 46))
+            nav.addView(tab, LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
+            ))
         }
+        listOf("Home", "Versions", "Mods", "Skins", "Accounts", "Settings").forEach(::addNav)
 
-        status = label("Loading official Minecraft version manifest…", 13f, Color.rgb(180, 190, 207))
-        status.setPadding(0, 8, 0, 12)
-        filter = Button(this).apply {
-            text = "Show snapshots"
-            isAllCaps = false
-            setOnClickListener {
-                showSnapshots = !showSnapshots
-                text = if (showSnapshots) "Show releases" else "Show snapshots"
-                renderVersions()
-            }
-        }
-        refresh = Button(this).apply {
-            text = "Refresh version list"
-            isAllCaps = false
-            setOnClickListener { loadManifest() }
-        }
-        selectionInfo = label("Select a Minecraft version below.", 13f, Color.WHITE)
-        selectionInfo.setPadding(0, 12, 0, 8)
-        downloadMetadata = Button(this).apply {
-            text = "Download version metadata"
-            isAllCaps = false
-            isEnabled = false
-            setOnClickListener { downloadSelectedMetadata() }
-        }
-        installFiles = Button(this).apply {
-            text = "Download client, libraries & asset index"
-            isAllCaps = false
-            isEnabled = false
-            setOnClickListener { downloadGameFiles() }
-        }
-        downloadAssets = Button(this).apply {
-            text = "Download Minecraft asset files"
-            isAllCaps = false
-            isEnabled = false
-            setOnClickListener { downloadAssetObjects() }
-        }
-        versions = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, 12, 0, 0) }
         setContentView(root)
         showPage("Home")
         loadManifest()
+    }
+
+    private fun makeTile(title: String, detail: String, number: String, action: () -> Unit): View {
+        val density = resources.displayMetrics.density
+        val tile = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding((14 * density).toInt(), (13 * density).toInt(), (10 * density).toInt(), (13 * density).toInt())
+            background = android.graphics.drawable.GradientDrawable().apply {
+                setColor(Color.rgb(19, 23, 34))
+                cornerRadius = 16f * density
+                setStroke((density).toInt(), Color.rgb(38, 47, 65))
+            }
+            isClickable = true
+            isFocusable = true
+            setOnClickListener { action() }
+        }
+        tile.addView(TextView(this).apply {
+            text = number
+            textSize = 10f
+            setTextColor(Color.rgb(255, 119, 55))
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
+        })
+        tile.addView(TextView(this).apply {
+            text = title
+            textSize = 14f
+            setTextColor(Color.WHITE)
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
+            setPadding(0, (9 * density).toInt(), 0, 0)
+        })
+        tile.addView(TextView(this).apply {
+            text = detail
+            textSize = 10f
+            setTextColor(Color.rgb(151, 163, 184))
+            setPadding(0, (4 * density).toInt(), 0, 0)
+        })
+        tile.minimumHeight = (104 * density).toInt()
+        return tile
     }
 
     private fun loadManifest() {
