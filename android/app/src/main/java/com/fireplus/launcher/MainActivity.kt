@@ -38,7 +38,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         val bg = Color.rgb(10, 12, 19)
         val surface = Color.rgb(19, 23, 34)
-        val panel = Color.rgb(26, 32, 46)
+        val cardSurface = Color.rgb(26, 32, 46)
         val muted = Color.rgb(151, 163, 184)
         val accent = Color.rgb(255, 119, 55)
         window.statusBarColor = bg
@@ -131,7 +131,7 @@ class MainActivity : Activity() {
             val box = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 setPadding(16, 15, 16, 15)
-                background = rounded(panel, 18f, Color.rgb(39, 47, 65))
+                background = rounded(cardSurface, 18f, Color.rgb(39, 47, 65))
             }
             val top = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
