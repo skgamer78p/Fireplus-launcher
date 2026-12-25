@@ -1,16 +1,11 @@
-name: Android APK
+name: FirePlus Launcher Android APK
 
 on:
   workflow_dispatch:
   push:
     branches: [android-port]
     paths:
-      - "src/**"
       - "android/**"
-      - "project.nv"
-      - "public/**"
-      - "styles/**"
-      - "scripts/**"
       - ".github/workflows/android.yml"
 
 permissions:
@@ -31,72 +26,21 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          packages: ''
 
       - name: Install Android SDK packages
-        run: |
-          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;26.1.10909125" "cmake;3.22.1"
+        run: sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
 
-      - name: Cache Novus toolchain
-        uses: actions/cache@v4
-        with:
-          path: ${{ runner.temp }}/novus-bin
-          key: novus-v0.1.0-pre.alpha.11-${{ runner.os }}-${{ runner.arch }}
+      - name: Build native FirePlus Android app
+        run: gradle -p android :app:assembleDebug --stacktrace
 
-      - name: Install Novus compiler
-        env:
-          NOVUS_VERSION: v0.1.0-pre.alpha.11
-          NOVUS_BIN_DIR: ${{ runner.temp }}/novus-bin
-        run: |
-          bash scripts/install-novus.sh
-          echo "$NOVUS_BIN_DIR" >> "$GITHUB_PATH"
-
-      - name: Cache Novus dependencies
-        uses: actions/cache@v4
-        with:
-          path: ~/.novus/deps
-          key: novus-deps-${{ hashFiles('project.nv') }}
-
-      - name: Fetch project dependencies
-        run: novusc deps
-
-      - name: Generate Android Gradle project from the original Fireplus Launcher
-        run: novusc bundle -f apk --offline --quiet -o dist-android
-
-      - name: Configure Google Maven for Android Gradle plugins
-        run: |
-          cat > "$RUNNER_TEMP/android-plugin-repositories.gradle" <<'EOF'
-          gradle.beforeSettings { settings ->
-              settings.pluginManagement.repositories {
-                  google()
-                  gradlePluginPortal()
-                  mavenCentral()
-              }
-              settings.dependencyResolutionManagement.repositories {
-                  google()
-                  mavenCentral()
-              }
-              settings.dependencyResolutionManagement.repositories {
-                  google()
-                  mavenCentral()
-              }
-          }
-          EOF
-
-      - name: Build Android APK
-        run: |
-          gradle -I "$RUNNER_TEMP/android-plugin-repositories.gradle" -p dist-android/fireplus-launcher-android assembleDebug --stacktrace
-          find dist-android -type f -name '*.apk' -print
-
-      - name: Upload APKs
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: fireplus-launcher-android
-          path: dist-android/fireplus-launcher-android/app/build/outputs/apk/debug/*.apk
+          name: FirePlus-Launcher-APK
+          path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
