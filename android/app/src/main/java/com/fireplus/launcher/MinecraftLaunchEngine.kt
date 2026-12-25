@@ -87,7 +87,7 @@ internal object MinecraftLaunchEngine {
             "user_properties" to "{}",
             "version_type" to metadata.optString("type", "release"),
             "natives_directory" to nativesDir.absolutePath,
-            "launcher_name" to "Fireplus",
+            "launcher_name" to "FirePlus",
             "launcher_version" to "0.3.2-android-dev",
             "classpath" to classpath.joinToString(separator),
             "classpath_separator" to separator,
