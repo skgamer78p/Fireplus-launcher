@@ -66,7 +66,7 @@ class MainActivity : Activity() {
                 textSize = 13f
                 typeface = android.graphics.Typeface.DEFAULT_BOLD
                 setTextColor(if (filled) Color.WHITE else Color.rgb(225, 231, 242))
-                background = rounded(if (filled) accent else panel, 14f,
+                background = rounded(if (filled) accent else surface, 14f,
                     if (filled) null else Color.rgb(48, 58, 77))
                 setPadding(18, 7, 18, 7)
                 setOnClickListener { action() }
